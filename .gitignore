@@ -127,6 +127,7 @@ package-lock.json
 /opencode.json
 /opencode.jsonc
 /.github/copilot-instructions.md
+/AGENTS.md
 /CLAUDE.md
 /GEMINI.md
 /codex.md
