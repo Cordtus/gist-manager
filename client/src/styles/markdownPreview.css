@@ -205,7 +205,7 @@
 }
 
 .markdown-preview tbody tr:hover {
-	background: hsl(var(--accent));
+	background: hsl(var(--accent) / 0.15);
 }
 
 /* Blockquotes */

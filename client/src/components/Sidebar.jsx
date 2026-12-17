@@ -7,7 +7,6 @@ import {
 	Globe,
 	LayoutDashboard,
 	Menu,
-	Palette,
 	User,
 	X,
 } from 'lucide-react';
@@ -27,9 +26,6 @@ const Sidebar = () => {
 		{ path: '/gist', icon: FilePlus, label: 'New Gist' },
 		{ path: '/convert', icon: ArrowLeftRight, label: 'Convert' },
 		{ path: '/profile', icon: User, label: 'Profile' },
-		...(process.env.NODE_ENV === 'development'
-			? [{ path: '/theme-sandbox', icon: Palette, label: 'Theme Sandbox' }]
-			: []),
 	];
 
 	return (
