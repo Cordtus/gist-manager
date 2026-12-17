@@ -43,12 +43,20 @@ const MarkdownPreview = memo(({ content }) => {
 					remarkPlugins={[remarkGfm, remarkMath, remarkEmoji, remarkBreaks]}
 					rehypePlugins={[rehypeKatex]}
 					components={{
-						// Custom rendering for code blocks with syntax highlighting
-						code({ node: _node, inline, className, children, ...props }) {
-							const match = /language-(\w+)/.exec(className || '');
+						// Block code: react-markdown v9 nests <code> inside <pre>; the
+						// `inline` prop no longer exists, so the pre override is the
+						// only reliable block/inline split.
+						pre({ children }) {
+							const child = Array.isArray(children) ? children[0] : children;
+							const {
+								className: childClassName,
+								children: code = '',
+								...rest
+							} = child?.props ?? {};
+							const match = /language-(\w+)/.exec(childClassName || '');
 							const language = match ? match[1] : 'text';
 
-							return !inline ? (
+							return (
 								<div className="terminal-wrapper">
 									{language !== 'text' && (
 										<div className="terminal-header">
@@ -64,12 +72,17 @@ const MarkdownPreview = memo(({ content }) => {
 										className={language === 'text' ? 'terminal-plain' : 'terminal-code'}
 										showLineNumbers={true}
 										wrapLongLines={true}
-										{...props}
+										{...rest}
 									>
-										{String(children).replace(/\n$/, '')}
+										{String(code).replace(/\n$/, '')}
 									</SyntaxHighlighter>
 								</div>
-							) : (
+							);
+						},
+
+						// Inline code stays a plain chip
+						code({ node: _node, className, children, ...props }) {
+							return (
 								<code className={className} {...props}>
 									{children}
 								</code>
