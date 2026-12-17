@@ -1,7 +1,7 @@
 /* gistViewer.css - Styles for the read-only gist viewer */
 
 .gist-viewer {
-	max-width: 900px;
+	max-width: 1700px;
 	margin: 0 auto;
 	height: 100%;
 	display: flex;
